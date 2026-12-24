@@ -9,20 +9,20 @@ description: Write, edit, and organize articles in the Data Science book.
 
 - **Book:** The entire Data Science project, built with Jupyter Book and MyST.
 - **Chapter:** A numbered directory covering a broad subject, e.g. `06_machine_learning/`.
-- **Article:** A Jupyter notebook covering a specific topic within a chapter, e.g. `02_sklearn_classification.ipynb`.
+- **Article:** A Markdown file or Jupyter notebook covering a specific topic within a chapter, e.g. `02_sklearn_classification.ipynb`.
 - **Section:** A numbered subdivision of an article.
 
 ## Chapters and articles
 
 - Name chapter directories `NN_chapter_name`.
-- Name article files `NN_topic_name.ipynb`. Number articles within each chapter.
+- Name article files `NN_topic_name.md` or `NN_topic_name.ipynb`. Number articles within each chapter.
 - Use lowercase snake_case for file and directory names.
-- Define chapter titles and order in `config/toc.yml`. Articles are included through `*.ipynb` patterns.
+- Define chapter titles and order in `config/toc.yml`. Ensure the TOC includes both `.md` and `.ipynb` articles as needed.
 - Keep unfinished articles in `future_works/`.
 
 ## Article structure
 
-Use Markdown cells for text, equations, and static images. Use code cells for executable examples.
+Use Markdown for text, equations, and static images. In notebooks, use code cells for executable examples; in Markdown files, use fenced code blocks.
 
 ```markdown
 # Sklearn: Classification
