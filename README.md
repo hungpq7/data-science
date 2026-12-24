@@ -238,16 +238,3 @@ flowchart TB
   Adam --> AdaMax
   Adam --> AdamW
 :::
-
-Incoming topics:
-- Applied Math
-- Polars library
-- Bokeh library
-- FastAPI library
-- Association Rules
-- Reinforcement Learning
-- Image Processing
-- Convolutional Network
-- Transfer Learning
-- Langchain and Langgraph
-- Statistics in R
