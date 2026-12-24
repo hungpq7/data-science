@@ -5,44 +5,44 @@ project:
 
     - title: 1. Python Programming
       children:
-        - pattern: 01_python_programming/*.ipynb
+        - pattern: "content/01_python_programming/*.{md,ipynb}"
 
     - title: 2. Mathematics
       children:
-        - pattern: 02_mathematics/*.ipynb
+        - pattern: "content/02_mathematics/*.{md,ipynb}"
 
     - title: 3. Data Manipulation
       children:
-        - pattern: 03_data_manipulation/*.ipynb
+        - pattern: "content/03_data_manipulation/*.{md,ipynb}"
 
     - title: 4. Big Data
       children:
-        - pattern: 04_big_data/*.ipynb
+        - pattern: "content/04_big_data/*.{md,ipynb}"
 
     - title: 5. Data Visualization
       children:
-        - pattern: 05_data_visualization/*.ipynb
+        - pattern: "content/05_data_visualization/*.{md,ipynb}"
 
     - title: 6. Machine Learning
       children:
-        - pattern: 06_machine_learning/*.ipynb
+        - pattern: "content/06_machine_learning/*.{md,ipynb}"
 
     - title: 7. Tabular Prediction
       children:
-        - pattern: 07_tabular_prediction/*.ipynb
+        - pattern: "content/07_tabular_prediction/*.{md,ipynb}"
 
     - title: 8. Time Series
       children:
-        - pattern: 08_time_series/*.ipynb
+        - pattern: "content/08_time_series/*.{md,ipynb}"
 
     - title: 9. Unsupervised Learning
       children:
-        - pattern: 09_unsupervised_learning/*.ipynb
+        - pattern: "content/09_unsupervised_learning/*.{md,ipynb}"
 
     - title: 10. Deep Learning
       children:
-        - pattern: 10_deep_learning/*.ipynb
+        - pattern: "content/10_deep_learning/*.{md,ipynb}"
 
     - title: 11. R Programming
       children:
-        - pattern: 11_r_programming/*.ipynb
+        - pattern: "content/11_r_programming/*.{md,ipynb}"

@@ -8,16 +8,16 @@ description: Write, edit, and organize articles in the Data Science book.
 ## Book structure
 
 - **Book:** The entire Data Science project, built with Jupyter Book and MyST.
-- **Chapter:** A numbered directory covering a broad subject, e.g. `06_machine_learning/`.
+- **Chapter:** A numbered directory covering a broad subject, e.g. `content/06_machine_learning/`.
 - **Article:** A Markdown file or Jupyter notebook covering a specific topic within a chapter, e.g. `02_sklearn_classification.ipynb`.
 - **Section:** A numbered subdivision of an article.
 
 ## Chapters and articles
 
-- Name chapter directories `NN_chapter_name`.
+- Store published chapters in `content/NN_chapter_name/`.
 - Name article files `NN_topic_name.md` or `NN_topic_name.ipynb`. Number articles within each chapter.
 - Use lowercase snake_case for file and directory names.
-- Define chapter titles and order in `config/toc.yml`. Ensure the TOC includes both `.md` and `.ipynb` articles as needed.
+- Define chapter titles and order in `config/toc.yml`. Use `content/NN_chapter_name/*.{md,ipynb}` to include both formats.
 - Keep unfinished articles in `future_works/`.
 
 ## Article structure
@@ -39,16 +39,16 @@ Use one article title. Number sections and subsections, not fourth-level heading
 
 - Store static images in `image/chap_NN/`, matching the chapter number.
 - Use descriptive snake_case filenames.
-- Place images in Markdown cells near the relevant text. Use relative paths, center the image, and set an appropriate height.
+- Place images in Markdown near the relevant text. Use relative paths, center the image, and set an appropriate height.
 
 ```markdown
-:::{image} ../image/chap_06/svm_hard.svg
+:::{image} ../../image/chap_06/svm_hard.svg
 :height: 300px
 :align: center
 :::
 ```
 
-- Store datasets in `data/` and generated files in `export/chap_NN/`.
+- Store datasets in `data/` and generated files in `export/chap_NN/`. From articles, reference them as `../../data/` and `../../export/chap_NN/`.
 - Store Draw.io source diagrams in `image/raw.drawio`.
 
 ## Writing style
