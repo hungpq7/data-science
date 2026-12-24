@@ -23,3 +23,27 @@ select,
 textarea {
   font-size: inherit;
 } */
+
+/* Keep page titles on one line in the primary sidebar. */
+.myst-primary-sidebar-toc {
+  font-size: 0.95rem;
+  overflow-x: auto;
+}
+
+.myst-toc {
+  min-width: max-content;
+}
+
+.myst-toc-item {
+  white-space: nowrap;
+}
+
+/* Use the available left gutter without narrowing the article. */
+@media (min-width: 1280px) {
+  .myst-primary-sidebar-pointer {
+    grid-column: screen-inset / body-start;
+    justify-self: end;
+    width: 100%;
+    max-width: 22rem;
+  }
+}
