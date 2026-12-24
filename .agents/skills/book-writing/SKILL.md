@@ -18,7 +18,7 @@ description: Write, edit, and organize articles in the Data Science book.
 - Name article files `NN_topic_name.md` or `NN_topic_name.ipynb`. Number articles within each chapter.
 - Use lowercase snake_case for file and directory names.
 - Define chapter titles and order in `config/toc.yml`. Use `content/NN_chapter_name/*.{md,ipynb}` to include both formats.
-- Keep unfinished articles in `future_works/`.
+- Keep unfinished articles in `content/future_works/`.
 
 ## Article structure
 
