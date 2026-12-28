@@ -8,7 +8,7 @@
   function updateButtons() {
     // MyST's existing edit link already contains the exact notebook source path.
     const edit = Array.from(document.querySelectorAll('a[href]')).find(
-      link => link.href.startsWith(editPrefix) && link.href.toLowerCase().endsWith('.ipynb')
+      link => link.href.startsWith(editPrefix) && /\.(ipynb|md)$/i.test(new URL(link.href).pathname)
     );
     const existing = document.querySelector('[data-notebook-links]');
     if (!edit) {
@@ -16,7 +16,7 @@
       return;
     }
     const file = edit.href.slice(editPrefix.length);
-    if (!file.startsWith('content/') || file.split('/').includes('..')) {
+    if (file.split('/').includes('..')) {
       existing?.remove();
       return;
     }
@@ -25,8 +25,10 @@
     const links = [
       ['Colab', `https://colab.research.google.com/github/${owner}/${repository}/blob/${branch}/${file}`],
       ['Deepnote', `https://deepnote.com/launch?url=${encodeURIComponent(github)}`],
-      ['Raw GitHub', `https://raw.githubusercontent.com/${owner}/${repository}/${branch}/${file}`],
+      ['GitHub', github],
     ];
+    if (!/\.ipynb$/i.test(file)) links.splice(0, 2);
+    const icons = { Colab: 'googlecolab', Deepnote: 'deepnote', GitHub: 'github' };
     let group = existing;
     if (!group) {
       group = document.createElement('span');
@@ -37,7 +39,11 @@
       group.replaceChildren();
       for (const [label, url] of links) {
         const link = document.createElement('a');
-        link.textContent = label;
+        const icon = document.createElement('img');
+        icon.src = `https://cdn.simpleicons.org/${icons[label]}`;
+        icon.alt = '';
+        icon.className = `source-icon source-icon-${icons[label]}`;
+        link.append(icon, document.createTextNode(label));
         link.href = url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';

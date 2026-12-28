@@ -67,3 +67,30 @@ textarea {
   text-decoration: underline;
   opacity: 1;
 }
+
+/* Hide native frontmatter actions while retaining their source metadata. */
+.myst-fm-block a[href="https://github.com/hungpq7/data-science"],
+.myst-fm-block a[href="https://github.com/hungpq7/data-science/"],
+.myst-fm-block a[href^="https://github.com/hungpq7/data-science/edit/"],
+.myst-fm-block button[aria-label="Downloads"],
+.myst-fm-block button[title="Downloads"],
+.myst-fm-block button:has([aria-label="Downloads"]),
+.myst-fm-block button:has([title="Downloads"]) {
+  display: none !important;
+}
+.notebook-source-links {
+  margin-left: 0;
+}
+.notebook-source-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.notebook-source-links .source-icon {
+  width: 1.15em;
+  height: 1.15em;
+  object-fit: contain;
+}
+.dark .source-icon-github {
+  filter: invert(1);
+}
