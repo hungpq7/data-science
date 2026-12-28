@@ -54,61 +54,7 @@ Use one article title. Number sections and subsections, not fourth-level heading
 
 ### LaTeX
 
-Use `$...---
-name: book-writing
-description: Write, edit, and organize articles in the Data Science book.
----
-
-# Writing Guide
-
-## 1. Writing style
-
-- Write in clear, concise technical English.
-- Treat the book as a reference, not a beginner tutorial.
-- Avoid filler, repetition, and unnecessary background.
-- Link to official documentation for libraries and APIs where appropriate.
-- Follow the existing notation and terminology.
-
-## 2. Book structure
-
-### Terminology
-
-- **Book:** The entire Data Science project, built with Jupyter Book and MyST.
-- **Chapter:** A numbered directory covering a broad subject, e.g. `content/06_machine_learning/`.
-- **Article:** A Markdown file or Jupyter notebook covering a specific topic within a chapter, e.g. `02_sklearn_classification.ipynb`.
-- **Section:** A numbered subdivision of an article.
-
-### Chapters and articles
-
-- Store published chapters in `content/NN_chapter_name/`.
-- Name article files `NN_topic_name.md` or `NN_topic_name.ipynb`. Number articles within each chapter.
-- Use lowercase snake_case for file and directory names.
-- Define chapter titles and order in `config/toc.yml`. Use `content/NN_chapter_name/*.{md,ipynb}` to include both formats.
-- Keep unfinished articles in `content/future_works/`.
-
-### Article structure
-
-```markdown
-# Sklearn: Classification
-## 1. K-Nearest Neighbors
-### 1.1. Algorithm
-#### Distance metrics
-### 1.2. Implementation
-## 2. Next topic
-```
-
-Use one article title. Number sections and subsections, not fourth-level headings. Do not include the article number in its title.
-
-## 3. Formatting and assets
-
-### Hyperlinks
-
-```markdown
-[Jupyter Book](https://jupyterbook.org)
-[`langchain`](https://www.langchain.com/)
-```
-
- for inline math and `$...$` for display math.
+Use `$...$` for inline math and `$$...$$` for display math.
 
 ### Code blocks
 
