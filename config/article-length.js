@@ -56,28 +56,27 @@
   }
 
   function displayPages(article, pages) {
-    const header = article.querySelector('.myst-fm-block-header');
-    if (!header) return;
-    const subject = header.querySelector('.myst-fm-block-subject');
-    const label = pages + (pages === 1 ? ' page' : ' pages');
-    if (subject && pagePattern.test(subject.textContent)) {
-      // Preserve any subject text and React's original text node.
-      for (const node of subject.childNodes) {
-        if (node.nodeType === Node.TEXT_NODE && pagePattern.test(node.data)) {
-          node.data = node.data.replace(pagePattern, label);
-        }
-      }
-      header.querySelector('[data-article-length]')?.remove();
-    } else {
-      let count = header.querySelector('[data-article-length]');
-      if (!count) {
-        count = document.createElement('span');
-        count.dataset.articleLength = '';
-        count.className = 'flex-none pr-2 pl-2 border-l';
-        (subject || header.querySelector('.myst-breadcrumbs') || header.firstElementChild)?.after(count);
-      }
-      if (count.textContent !== label) count.textContent = label;
+    const frontmatter = article.querySelector('.myst-fm-block');
+    const title = frontmatter?.querySelector('.myst-fm-block-title');
+    if (!title) return;
+
+    // New articles can put the environment in subtitle; support legacy subjects.
+    const clean = value => (value || '').replace(pagePattern, '')
+      .replace(/^[\s,;|·]+|[\s,;|·]+$/g, '');
+    const environment = clean(frontmatter.querySelector('.myst-fm-block-subject')?.textContent);
+    const nativeSubtitle = clean(frontmatter.querySelector('.myst-fm-block-subtitle:not([data-article-length])')?.textContent);
+    const parts = [...new Set([nativeSubtitle, environment].filter(Boolean))];
+    parts.push(pages + (pages === 1 ? ' page' : ' pages'));
+
+    let subtitle = frontmatter.querySelector('[data-article-length]');
+    if (!subtitle) {
+      subtitle = document.createElement('p');
+      subtitle.dataset.articleLength = '';
+      subtitle.className = 'myst-fm-block-subtitle article-length-subtitle text-myst-text-tertiary';
+      title.after(subtitle);
     }
+    const label = parts.join(', ');
+    if (subtitle.textContent !== label) subtitle.textContent = label;
   }
 
   function schedule() {
@@ -105,7 +104,11 @@
     const observer = new MutationObserver(records => {
       const article = document.querySelector(selector);
       if (article !== lastArticle || location.pathname !== lastPath) return schedule();
-      if (records.some(({ target }) => {
+      if (records.some(({ target, addedNodes, removedNodes, type }) => {
+        if (type === 'childList') {
+          const nodes = [...addedNodes, ...removedNodes];
+          if (nodes.length && nodes.every(node => node.nodeType === Node.ELEMENT_NODE && node.matches(ownSelector))) return false;
+        }
         const element = target.nodeType === Node.ELEMENT_NODE ? target : target.parentElement;
         return article && element?.closest(selector) === article &&
           !element.closest(ownSelector + ', .myst-fm-block-header');

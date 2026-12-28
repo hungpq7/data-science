@@ -43,6 +43,8 @@ description: Write, edit, and organize articles in the Data Science book.
 
 Use one article title. Number sections and subsections, not fourth-level headings. Do not include the article number in its title.
 
+Use `subtitle` for the environment name (e.g. `python-base`). The website calculates the page count automatically.
+
 ## 3. Formatting and assets
 
 ### Hyperlinks
