@@ -43,6 +43,7 @@ jobs:
         run: |
           jupyter book build --html
           python config/article_length/inject_article_length.py
+          python config/notebook_links/inject_notebook_links.py
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
