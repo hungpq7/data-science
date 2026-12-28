@@ -102,3 +102,18 @@ textarea {
 .myst-fm-block :is(button, a, [role="button"]):has(svg[class*="download" i]) {
   display: none !important;
 }
+
+/* Restore labels alongside source icons and hide article breadcrumbs. */
+.notebook-source-links a {
+  gap: 0.3rem;
+}
+.notebook-source-links .source-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.myst-breadcrumbs,
+.myst-breadcrumb,
+main nav[aria-label="breadcrumb" i],
+.myst-fm-block [class*="breadcrumb" i] {
+  display: none !important;
+}

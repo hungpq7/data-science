@@ -44,7 +44,7 @@
         icon.src = `https://cdn.simpleicons.org/${icons[label]}`;
         icon.alt = '';
         icon.className = `source-icon source-icon-${icons[label]}`;
-        link.append(icon);
+        link.append(icon, document.createTextNode(label));
         link.setAttribute('aria-label', label);
         link.href = url;
         link.target = '_blank';
