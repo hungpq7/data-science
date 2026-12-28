@@ -174,7 +174,7 @@ flowchart TB
 
 ### Cell metadata
 
-MyST-NB image metadata example from `README.md`:
+MyST-NB image metadata example:
 
 ```json
 {
@@ -187,4 +187,3 @@ MyST-NB image metadata example from `README.md`:
 }
 ```
 
-See `README.md` for rendered examples.
