@@ -84,11 +84,10 @@ textarea {
 .notebook-source-links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
 }
 .notebook-source-links .source-icon {
-  width: 1.15em;
-  height: 1.15em;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
 }
 .dark .source-icon-github {

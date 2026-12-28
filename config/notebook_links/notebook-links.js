@@ -25,10 +25,11 @@
     const links = [
       ['Colab', `https://colab.research.google.com/github/${owner}/${repository}/blob/${branch}/${file}`],
       ['Deepnote', `https://deepnote.com/launch?url=${encodeURIComponent(github)}`],
+      ['NBViewer', `https://nbviewer.org/github/${owner}/${repository}/blob/${branch}/${file}`],
       ['GitHub', github],
     ];
-    if (!/\.ipynb$/i.test(file)) links.splice(0, 2);
-    const icons = { Colab: 'googlecolab', Deepnote: 'deepnote', GitHub: 'github' };
+    if (!/\.ipynb$/i.test(file)) links.splice(0, 3);
+    const icons = { Colab: 'googlecolab', Deepnote: 'deepnote', NBViewer: 'jupyter', GitHub: 'github' };
     let group = existing;
     if (!group) {
       group = document.createElement('span');
@@ -43,7 +44,8 @@
         icon.src = `https://cdn.simpleicons.org/${icons[label]}`;
         icon.alt = '';
         icon.className = `source-icon source-icon-${icons[label]}`;
-        link.append(icon, document.createTextNode(label));
+        link.append(icon);
+        link.setAttribute('aria-label', label);
         link.href = url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
