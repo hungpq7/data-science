@@ -94,3 +94,12 @@ textarea {
 .dark .source-icon-github {
   filter: invert(1);
 }
+
+/* Hide the native download action, including its icon-only variants. */
+.myst-fm-block-header :is(button, a, [role="button"]):is([aria-label*="download" i], [title*="download" i], [data-testid*="download" i]),
+.myst-fm-block-header :is(button, a, [role="button"]):has(:is([aria-label*="download" i], [title*="download" i], svg[class*="download" i])),
+.myst-fm-block-header :is([class*="download" i]),
+.myst-fm-block :is(button, a, [role="button"]):is([aria-label*="download" i], [title*="download" i], [download]),
+.myst-fm-block :is(button, a, [role="button"]):has(svg[class*="download" i]) {
+  display: none !important;
+}
