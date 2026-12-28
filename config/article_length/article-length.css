@@ -1,0 +1,39 @@
+/* Code-style native environment subtitle, followed by the page count. */
+.myst-fm-block > .myst-fm-block-subtitle {
+  display: inline-block;
+  margin: 0.35rem 0 0;
+  padding: 0.05em 0.35em;
+  border-radius: 0.25em;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.myst-fm-block > .article-length-count {
+  display: block;
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.myst-fm-block > .myst-fm-block-subtitle + .article-length-count {
+  display: inline-block;
+}
+
+.myst-fm-block > .myst-fm-block-subtitle + .article-length-count::before {
+  content: "•";
+  margin-inline: 0.55em;
+}
+
+.article-length-count::after {
+  content: " pages";
+}
+
+.article-length-count[data-article-length="1"]::after {
+  content: " page";
+}

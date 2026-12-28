@@ -1,9 +1,8 @@
 /* Estimate A4-equivalent pages from the rendered MyST article. */
 (() => {
-  const base = new URL('.', document.currentScript.src).pathname;
+  const base = new URL('../', document.currentScript.src).pathname;
   const selector = 'main article';
   const pageHeight = 257 * 96 / 25.4; // A4, 20 mm margins
-  const pagePattern = /(?:\b\d+(?:\.\d+)?|\{number\})\s+pages?\b/i;
   const ownSelector = '[data-article-length], [data-article-length-measure]';
   let timer, revision = 0, lastArticle, lastPath;
 
@@ -60,23 +59,18 @@
     const title = frontmatter?.querySelector('.myst-fm-block-title');
     if (!title) return;
 
-    // New articles can put the environment in subtitle; support legacy subjects.
-    const clean = value => (value || '').replace(pagePattern, '')
-      .replace(/^[\s,;|·]+|[\s,;|·]+$/g, '');
-    const environment = clean(frontmatter.querySelector('.myst-fm-block-subject')?.textContent);
-    const nativeSubtitle = clean(frontmatter.querySelector('.myst-fm-block-subtitle:not([data-article-length])')?.textContent);
-    const parts = [...new Set([nativeSubtitle, environment].filter(Boolean))];
-    parts.push(pages + (pages === 1 ? ' page' : ' pages'));
-
-    let subtitle = frontmatter.querySelector('[data-article-length]');
-    if (!subtitle) {
-      subtitle = document.createElement('p');
-      subtitle.dataset.articleLength = '';
-      subtitle.className = 'myst-fm-block-subtitle article-length-subtitle text-myst-text-tertiary';
-      title.after(subtitle);
+    // Keep the native subtitle intact; only insert or update the number.
+    const anchor = frontmatter.querySelector('.myst-fm-block-subtitle') || title;
+    let count = frontmatter.querySelector('[data-article-length]');
+    if (!count) {
+      count = document.createElement('span');
+      count.className = 'article-length-count text-myst-text-tertiary';
+      count.dataset.articleLength = String(pages);
     }
-    const label = parts.join(', ');
-    if (subtitle.textContent !== label) subtitle.textContent = label;
+    if (count.previousElementSibling !== anchor) anchor.after(count);
+    const number = String(pages);
+    if (count.dataset.articleLength !== number) count.dataset.articleLength = number;
+    if (count.textContent !== number) count.textContent = number;
   }
 
   function schedule() {

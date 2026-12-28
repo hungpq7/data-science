@@ -47,18 +47,3 @@ textarea {
     max-width: 22rem;
   }
 }
-
-/* Show environment and page count together under the article title. */
-.myst-fm-block:has([data-article-length]) .myst-fm-block-subject,
-.myst-fm-block:has([data-article-length]) .myst-fm-block-subtitle:not([data-article-length]) {
-  display: none;
-}
-
-.myst-fm-block .article-length-subtitle {
-  margin: 0.35rem 0 0;
-  font-size: 1rem;
-  line-height: 1.4;
-  font-weight: 400;
-  white-space: nowrap;
-  overflow-x: auto;
-}
