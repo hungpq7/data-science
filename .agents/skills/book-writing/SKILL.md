@@ -5,7 +5,16 @@ description: Write, edit, and organize articles in the Data Science book.
 
 # Writing Guide
 
-## 1. Book structure
+## 1. Writing style
+
+- Write in clear, concise technical English.
+- Treat the book as a reference, not a beginner tutorial.
+- Avoid filler, repetition, and unnecessary background.
+- Use backticks for code identifiers and LaTeX for mathematical notation (`$...$`, `$$...$$`).
+- Link to official documentation for libraries and APIs where appropriate.
+- Follow the existing notation and terminology.
+
+## 2. Book structure
 
 ### Terminology
 
@@ -37,11 +46,25 @@ Use Markdown for text, equations, and static images. In notebooks, use code cell
 
 Use one article title. Number sections and subsections, not fourth-level headings. Do not include the article number in its title.
 
-## 2. Images and other files
+## 3. Files and assets
 
 - Store static images in `image/chap_NN/`, matching the chapter number.
 - Use descriptive snake_case filenames.
 - Place images in Markdown near the relevant text. Use relative paths, center the image, and set an appropriate height.
+
+- Store datasets in `data/` and generated files in `export/chap_NN/`. From articles, reference them as `../../data/` and `../../export/chap_NN/`.
+- Store Draw.io source diagrams in `image/raw.drawio`.
+
+## 4. MyST formatting
+
+### Hyperlinks
+
+```markdown
+[Jupyter Book](https://jupyterbook.org)
+[`langchain`](https://www.langchain.com/)
+```
+
+### Images
 
 ```markdown
 :::{image} ../../image/chap_06/svm_hard.svg
@@ -50,18 +73,88 @@ Use one article title. Number sections and subsections, not fourth-level heading
 :::
 ```
 
-- Store datasets in `data/` and generated files in `export/chap_NN/`. From articles, reference them as `../../data/` and `../../export/chap_NN/`.
-- Store Draw.io source diagrams in `image/raw.drawio`.
+### Callouts
 
-## 3. Writing style
+- Note: `note` (blue).
+- Case: `tip` (green).
+- Intuition: `attention` (orange).
+- Pitfall: `danger` (red).
 
-- Write in clear, concise technical English.
-- Treat the book as a reference, not a beginner tutorial.
-- Avoid filler, repetition, and unnecessary background.
-- Use backticks for code identifiers and LaTeX for mathematical notation (`$...$`, `$$...$$`).
-- Link to official documentation for libraries and APIs where appropriate.
-- Follow the existing notation and terminology.
+```markdown
+:::{note}
+Note text.
+:::
 
-## 4. MyST formatting
+:::{admonition} Case
+:class: tip
+Case text.
+:::
+```
 
-Follow the examples in `README.md` for images, callouts, dropdowns, tabs, Mermaid diagrams, and notebook cell tags.
+### Dropdowns
+
+```markdown
+:::{dropdown} Click to reveal
+Hidden content.
+:::
+```
+
+### Toggleable admonitions
+
+```markdown
+:::{admonition} Transformer
+:class: tip, toggle
+Content.
+:::
+```
+
+### Tabs
+
+````markdown
+::::{tab-set}
+:::{tab-item} XGBoost
+```python
+from xgboost import XGBClassifier, XGBRegressor
+```
+:::
+:::{tab-item} LightGBM
+```python
+from lightgbm import LGBMClassifier, LGBMRegressor
+```
+:::
+::::
+````
+
+### Mermaid diagrams
+
+```markdown
+:::{mermaid}
+:align: center
+flowchart TB
+  SGD --> Momentum
+  SGD --> Adam
+:::
+```
+
+### Notebook cell tags
+
+- `scroll-output`
+- `hide-cell`, `hide-input`, `hide-output`
+- `remove-cell`, `remove-input`, `remove-output`
+
+### Cell metadata
+
+MyST-NB image metadata example from `README.md`:
+
+```json
+{
+  "mystnb": {
+    "image": {
+      "scale": "80%",
+      "align": "center"
+    }
+  }
+}
+```
+
+See `README.md` for rendered examples.
