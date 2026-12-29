@@ -53,9 +53,16 @@
       }
       group.dataset.notebookSource = file;
     }
-    // Place after the native "Edit This Page" action without modifying it.
-    const action = edit.closest('a');
-    if (group.previousElementSibling !== action) action.after(group);
+    const frontmatter = edit.closest('.myst-fm-block') || document.querySelector('main article .myst-fm-block');
+    const title = frontmatter?.querySelector('.myst-fm-block-title');
+    if (!title) return;
+    let row = frontmatter.querySelector('.article-meta-row');
+    if (!row) {
+      row = document.createElement('div');
+      row.className = 'article-meta-row';
+      title.before(row);
+    }
+    if (group.parentElement !== row) row.append(group);
   }
 
   function start() {

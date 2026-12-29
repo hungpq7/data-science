@@ -140,3 +140,27 @@ main nav[aria-label="breadcrumb" i],
   min-height: 0 !important;
   line-height: inherit;
 }
+
+/* One compact row for environment, page count and source actions. */
+.article-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 0 0 0.25rem;
+  min-width: 0;
+  overflow-x: auto;
+}
+.article-meta-row > .notebook-source-links {
+  margin-left: auto !important;
+  padding-left: 0.75rem !important;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.article-meta-row > .myst-fm-block-subtitle,
+.article-meta-row > .article-length-count {
+  flex-shrink: 0;
+}
+.myst-fm-block-header:not(:has(.article-meta-row)):has(a[href^="https://github.com/hungpq7/data-science/edit/"]) {
+  display: none !important;
+}

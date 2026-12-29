@@ -59,9 +59,14 @@
     const title = frontmatter?.querySelector('.myst-fm-block-title');
     if (!title) return;
 
-    // Move the native environment subtitle above the title, without changing its text.
+    let row = frontmatter.querySelector('.article-meta-row');
+    if (!row) {
+      row = document.createElement('div');
+      row.className = 'article-meta-row';
+      title.before(row);
+    }
     const subtitle = frontmatter.querySelector('.myst-fm-block-subtitle');
-    if (subtitle && subtitle.nextElementSibling !== title && subtitle.nextElementSibling?.dataset.articleLength === undefined) title.before(subtitle);
+    if (subtitle && subtitle.parentElement !== row) row.prepend(subtitle);
     let count = frontmatter.querySelector('[data-article-length]');
     if (!count) {
       count = document.createElement('span');
@@ -69,8 +74,8 @@
       count.dataset.articleLength = String(pages);
     }
     if (subtitle) {
-      if (count.previousElementSibling !== subtitle) subtitle.after(count);
-    } else if (count.nextElementSibling !== title) title.before(count);
+      if (count.parentElement !== row || count.previousElementSibling !== subtitle) subtitle.after(count);
+    } else if (row.firstElementChild !== count) row.prepend(count);
     const number = String(pages);
     if (count.dataset.articleLength !== number) count.dataset.articleLength = number;
     if (count.textContent !== number) count.textContent = number;
