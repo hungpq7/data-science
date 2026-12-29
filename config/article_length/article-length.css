@@ -37,3 +37,16 @@
 .article-length-count[data-article-length="1"]::after {
   content: " page";
 }
+
+/* Suppress the native subtitle until it is in the final metadata row. */
+main article .myst-fm-block .myst-fm-block-subtitle:not(.article-meta-row > .myst-fm-block-subtitle),
+main article .article-length-count:not(.article-meta-row > .article-length-count) {
+  display: none !important;
+}
+.article-meta-row > .article-length-count[data-article-length=""] {
+  visibility: hidden;
+  min-width: 4.5em;
+}
+.article-meta-row {
+  min-height: 1.5rem;
+}

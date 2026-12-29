@@ -54,7 +54,7 @@
     }
   }
 
-  function displayPages(article, pages) {
+  function displayPages(article, pages = null) {
     const frontmatter = article.querySelector('.myst-fm-block');
     const title = frontmatter?.querySelector('.myst-fm-block-title');
     if (!title) return;
@@ -72,7 +72,7 @@
     if (!count) {
       count = document.createElement('span');
       count.className = 'article-length-count text-myst-text-tertiary';
-      count.dataset.articleLength = String(pages);
+      count.dataset.articleLength = pages === null ? '' : String(pages);
     }
     if (subtitle) {
       if (count.parentElement !== row || count.previousElementSibling !== subtitle) subtitle.after(count);
@@ -82,12 +82,17 @@
     if (links) Object.assign(links.style, { marginLeft: 'auto', flexShrink: '0', flexWrap: 'nowrap' });
     count.style.flexShrink = '0';
     if (subtitle) subtitle.style.flexShrink = '0';
+    if (pages === null) return;
     const number = String(pages);
     if (count.dataset.articleLength !== number) count.dataset.articleLength = number;
     if (count.textContent !== number) count.textContent = number;
   }
 
   function schedule() {
+    const active = document.querySelector(selector);
+    if (active && location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') !== base.replace(/\/$/, '')) {
+      displayPages(active);
+    }
     clearTimeout(timer);
     const current = ++revision;
     timer = setTimeout(async () => {
@@ -130,6 +135,6 @@
     schedule();
   }
 
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start, { once: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 })();
