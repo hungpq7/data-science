@@ -65,6 +65,7 @@
       row.className = 'article-meta-row';
       title.before(row);
     }
+    Object.assign(row.style, { display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap', width: '100%', gap: '0', overflowX: 'auto' });
     const subtitle = frontmatter.querySelector('.myst-fm-block-subtitle');
     if (subtitle && subtitle.parentElement !== row) row.prepend(subtitle);
     let count = frontmatter.querySelector('[data-article-length]');
@@ -76,6 +77,11 @@
     if (subtitle) {
       if (count.parentElement !== row || count.previousElementSibling !== subtitle) subtitle.after(count);
     } else if (row.firstElementChild !== count) row.prepend(count);
+    const links = article.querySelector('[data-notebook-links]') || document.querySelector('[data-notebook-links]');
+    if (links && links.parentElement !== row) row.append(links);
+    if (links) Object.assign(links.style, { marginLeft: 'auto', flexShrink: '0', flexWrap: 'nowrap' });
+    count.style.flexShrink = '0';
+    if (subtitle) subtitle.style.flexShrink = '0';
     const number = String(pages);
     if (count.dataset.articleLength !== number) count.dataset.articleLength = number;
     if (count.textContent !== number) count.textContent = number;

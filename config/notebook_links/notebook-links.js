@@ -53,7 +53,7 @@
       }
       group.dataset.notebookSource = file;
     }
-    const frontmatter = edit.closest('.myst-fm-block') || document.querySelector('main article .myst-fm-block');
+    const frontmatter = document.querySelector('main article .myst-fm-block');
     const title = frontmatter?.querySelector('.myst-fm-block-title');
     if (!title) return;
     let row = frontmatter.querySelector('.article-meta-row');
@@ -62,7 +62,9 @@
       row.className = 'article-meta-row';
       title.before(row);
     }
+    Object.assign(row.style, { display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap', width: '100%', gap: '0', overflowX: 'auto' });
     if (group.parentElement !== row) row.append(group);
+    Object.assign(group.style, { marginLeft: 'auto', flexShrink: '0', flexWrap: 'nowrap' });
   }
 
   function start() {
