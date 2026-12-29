@@ -117,3 +117,26 @@ main nav[aria-label="breadcrumb" i],
 .myst-fm-block [class*="breadcrumb" i] {
   display: none !important;
 }
+
+/* Fit source actions to their content instead of reserving a tall header row. */
+.myst-fm-block-header {
+  min-height: 0 !important;
+  height: auto !important;
+  padding-block: 0 !important;
+  margin-block: 0 !important;
+  row-gap: 0 !important;
+}
+.notebook-source-links {
+  width: fit-content;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.25;
+  gap: 0.55rem;
+}
+.notebook-source-links a {
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  line-height: inherit;
+}

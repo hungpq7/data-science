@@ -59,15 +59,18 @@
     const title = frontmatter?.querySelector('.myst-fm-block-title');
     if (!title) return;
 
-    // Keep the native subtitle intact; only insert or update the number.
-    const anchor = frontmatter.querySelector('.myst-fm-block-subtitle') || title;
+    // Move the native environment subtitle above the title, without changing its text.
+    const subtitle = frontmatter.querySelector('.myst-fm-block-subtitle');
+    if (subtitle && subtitle.nextElementSibling !== title && subtitle.nextElementSibling?.dataset.articleLength === undefined) title.before(subtitle);
     let count = frontmatter.querySelector('[data-article-length]');
     if (!count) {
       count = document.createElement('span');
       count.className = 'article-length-count text-myst-text-tertiary';
       count.dataset.articleLength = String(pages);
     }
-    if (count.previousElementSibling !== anchor) anchor.after(count);
+    if (subtitle) {
+      if (count.previousElementSibling !== subtitle) subtitle.after(count);
+    } else if (count.nextElementSibling !== title) title.before(count);
     const number = String(pages);
     if (count.dataset.articleLength !== number) count.dataset.articleLength = number;
     if (count.textContent !== number) count.textContent = number;
