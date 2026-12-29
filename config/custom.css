@@ -164,3 +164,23 @@ main nav[aria-label="breadcrumb" i],
 .myst-fm-block-header:not(:has(.article-meta-row)):has(a[href^="https://github.com/hungpq7/data-science/edit/"]) {
   display: none !important;
 }
+
+/* Purple Intuition callouts; keep the other MyST admonition colors unchanged. */
+.myst-admonition.intuition {
+  border-color: #8b5cf6;
+}
+.myst-admonition.intuition > .myst-admonition-header {
+  background-color: #f3e8ff;
+}
+.myst-admonition.intuition > .myst-admonition-header .myst-admonition-header-icon {
+  color: #7c3aed;
+}
+.dark .myst-admonition.intuition {
+  border-color: #a78bfa;
+}
+.dark .myst-admonition.intuition > .myst-admonition-header {
+  background-color: #342451;
+}
+.dark .myst-admonition.intuition > .myst-admonition-header .myst-admonition-header-icon {
+  color: #c4b5fd;
+}

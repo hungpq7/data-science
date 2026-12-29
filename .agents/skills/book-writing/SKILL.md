@@ -88,7 +88,9 @@ Store datasets in `data/` and generated files in `export/chap_NN/`. From article
 
 ### Callouts
 
-**Note (blue)**
+**Note (blue):** Provide supplementary information, clarifications, or technical details.
+
+*What else should I know?*
 
 ```markdown
 :::{note}
@@ -96,25 +98,31 @@ Content.
 :::
 ```
 
-**Case (green)**
+**Example (green):** Demonstrate how a concept is applied in practice through concrete examples, computations, or real-world data.
+
+*How is this applied in practice?*
 
 ```markdown
-:::{admonition} Case
+:::{admonition} Example
 :class: tip
 Content.
 :::
 ```
 
-**Intuition (orange)**
+**Intuition (purple):** Build intuitive understanding of scientific and mathematical concepts through analogies, visual explanations, or informal reasoning.
+
+*How should I think about this concept?*
 
 ```markdown
 :::{admonition} Intuition
-:class: attention
+:class: hint intuition
 Content.
 :::
 ```
 
-**Pitfall (red)**
+**Pitfall (red):** Highlight common mistakes, misconceptions, or overlooked limitations.
+
+*What could go wrong?*
 
 ```markdown
 :::{admonition} Pitfall
