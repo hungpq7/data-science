@@ -9,6 +9,7 @@ description: Write, edit, and organize articles in the Data Science book.
 
 - Write in clear, concise technical English.
 - Treat the book as a reference, not a beginner tutorial.
+- Maintain the style of a technical reference book rather than software documentation; favor coherent explanations over exhaustive API and parameter listings.
 - Avoid filler, repetition, and unnecessary background.
 - Link to official documentation for libraries and APIs where appropriate.
 - Follow the existing notation and terminology.
