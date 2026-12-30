@@ -191,7 +191,13 @@ main nav[aria-label="breadcrumb" i],
 
 /* Give inline code a subtle background in both light and dark themes. */
 code:not(pre code) {
-  background-color: rgba(127, 127, 127, 0.15);
+  background-color: #f5f3ef;
+  color: #44403c;
   padding: 0.1em 0.25em;
   border-radius: 0.25em;
+}
+
+.dark code:not(pre code) {
+  background-color: #292524;
+  color: #e7e5e4;
 }
