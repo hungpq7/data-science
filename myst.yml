@@ -18,7 +18,8 @@ extends:
   - config/toc.yml
 
 site:
-  template: book-theme
+  # book-theme v2.1.1; pin the published template commit, not its moving main branch.
+  template: https://github.com/myst-templates/book-theme/archive/4c368fe4d6f73889e273b4e85a12dd7136fb50e4.zip
   title: Data Science
   options:
     favicon: config/image/favicon.ico
